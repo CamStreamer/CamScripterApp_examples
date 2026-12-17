@@ -1,0 +1,44 @@
+{
+    "name": "stream_failover",
+    "version": "1.1.0",
+    "description": "Enables a backup stream in CamStreamer App when the primary camera is unavailable in the cloud",
+    "prettier": "@camstreamer/prettier-config",
+    "main": "main.js",
+    "scripts": {
+        "clean": "rimraf dist/* html/* *.zip",
+        "lint": "eslint \"./src/**/*.ts\"",
+        "lint:fix": "eslint \"./src/**/*.ts\" --fix",
+        "pretty": "prettier --write \"./{src,react/src,react/src/*}/*.{ts,tsx}\"",
+        "pretty:check": "prettier --check \"./{src,react/src,react/src/*}/*.{ts,tsx}\"",
+        "try": "PERSISTENT_DATA_PATH=\"./localdata/\" ts-node src/main.ts",
+        "start": "cd react && npm run dev",
+        "in:ui": "cd react && yarn install",
+        "build:BE": "tsc",
+        "build:FE": "cd react && npm run build",
+        "build": "npm-run-all build:BE build:FE",
+        "zip:package": "node node_modules/camstreamerlib/cjs/bin/CreatePackage -i -e=react,testing",
+        "zip": "npm-run-all clean in:ui build zip:package"
+    },
+    "author": "CamStreamer s.r.o.",
+    "license": "ISC",
+    "dependencies": {
+        "camstreamerlib": "^4.0.33",
+        "zod": "^3.22.4"
+    },
+    "devDependencies": {
+        "@camstreamer/eslint-config": "^1.0.1",
+        "@camstreamer/prettier-config": "^2.0.4",
+        "@types/node": "^18.0.6",
+        "@typescript-eslint/eslint-plugin": "^6.3.0",
+        "@typescript-eslint/parser": "^6.3.0",
+        "eslint": "^8.47.0",
+        "eslint-plugin-deprecation": "^3.0.0",
+        "eslint-plugin-react": "^7.33.2",
+        "eslint-plugin-unused-imports": "^3.0.0",
+        "npm-run-all": "^4.1.5",
+        "prettier": "^2.7.1",
+        "rimraf": "^3.0.2",
+        "ts-node": "^10.9.1",
+        "typescript": "^4.7.4"
+    }
+}
